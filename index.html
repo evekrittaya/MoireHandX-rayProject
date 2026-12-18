@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moire Project | Bone Age Assessment</title>
+<link rel="stylesheet" href="static/style.css">
+<script defer src="static/main.js"></script>
+<link rel="stylesheet" href="static/research.css">
+<script defer src="static/research.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#project"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="13" cy="16" r="12"/><circle cx="19" cy="16" r="12"/><circle cx="13" cy="16" r="9"/><circle cx="19" cy="16" r="9"/><circle cx="13" cy="16" r="6"/><circle cx="19" cy="16" r="6"/></svg>Moire Project</a><nav><a href="#abstract">About Project</a><a href="#team">Research Team</a></nav></header>
+<main id="project">
+<section class="hero">
+<div>
+<small>Medical imaging &nbsp; / &nbsp; Deep learning</small>
+<h1><span class="title-line">A Task-Aware Deep Learning Model</span> <span class="title-line"><span class="assessment">for <em>Bone Age Assessment</em></span> from Moiré-Affected</span> <span class="title-line">Hand X-ray Images Captured with Smartphones</span></h1>
+<p class="title-th" lang="th">แบบจำลองการเรียนรู้เชิงลึกสำหรับการประเมินอายุกระดูกจากภาพเอกซเรย์มือที่มีลายมัวเร <span>จากการถ่ายด้วยสมาร์ทโฟน</span></p>
+<div class="actions">
+<a id="report" href="https://drive.google.com/file/d/10zUfKJmYFv5wQQUleglYf_RIN1A0rC9Q/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6m-6 4h6"/></svg>Report</a>
+<a href="https://github.com/evekrittaya/MoireHandX-rayProject_fork" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub Code</a>
+<button id="web"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h2"/></svg>Web App</button>
+</div>
+</div>
+<figure aria-label="Original hand X-ray compared with a smartphone photograph of the display">
+  <div class="devices">
+    <div class="desktop">
+      <div class="monitor">
+        <div class="scan"><img src="static/hand-comparison.png" width="1440" height="936" alt=""></div>
+        <div class="chin"></div>
+      </div>
+      <svg class="desk" viewBox="0 0 360 55">
+        <defs>
+          <linearGradient id="metal" x2="0" y2="1">
+            <stop stop-color="#758891"/><stop offset=".5" stop-color="#bccbd0"/><stop offset="1" stop-color="#eef5f5"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="180" cy="49" rx="89" ry="5" fill="#164753" opacity=".12"/>
+        <path d="M155 0h50l5 36 39 9v4H111v-4l39-9z" fill="#81969d"/>
+        <path d="M155 0h50l5 36 39 9H111l39-9z" fill="url(#metal)"/>
+      </svg>
+    </div>
+    <div class="camera-hand">
+      <div class="wrist">
+        <img class="hand-art" src="static/camera-hand.png" width="1254" height="1254" alt="">
+        <img class="short-cuff" src="static/camera-hand.png" width="1254" height="1254" alt="">
+      </div>
+      <button class="camera-screen" type="button" aria-label="View enlarged smartphone photo" aria-haspopup="dialog">
+        <span class="scan"><img src="static/hand-comparison.png" width="1440" height="936" alt=""></span>
+        <span class="camera-button"></span>
+      </button>
+    </div>
+  </div>
+  <figcaption>
+    <div><strong>Original X-ray</strong><span>Computer display</span></div>
+    <div><strong>Smartphone photo</strong><span>With moiré artifacts</span></div>
+  </figcaption>
+</figure>
+</section>
+<section id="abstract" aria-labelledby="abstract-title">
+  <div class="abstract-head">
+    <h2 id="abstract-title"><span aria-hidden="true">“</span>About Project</h2>
+    <button type="button" id="language" lang="en" aria-controls="abstract-th abstract-en">English</button>
+  </div>
+  <div class="summary" id="abstract-th" lang="th">
+<p>การประเมินอายุกระดูก (Bone Age Assessment: BAA) เป็นกระบวนการสำคัญทางคลินิกในการประเมินความสมบูรณ์ของโครงกระดูกและติดตามการเจริญเติบโตและพัฒนาการของเด็ก แม้ว่าแบบจำลองการเรียนรู้เชิงลึกจะมีประสิทธิภาพในการประเมินอายุกระดูกแบบอัตโนมัติ แต่ความแม่นยำของแบบจำลองอาจลดลงเมื่อนำไปประยุกต์ใช้กับภาพเอกซเรย์มือที่ถ่ายจากหน้าจอแสดงผลด้วยสมาร์ทโฟน เนื่องจากการเกิดลายมัวเร (Moiré Artifacts) ซึ่งรบกวนรายละเอียดของภาพ งานวิจัยนี้มีวัตถุประสงค์เพื่อพัฒนาแบบจำลองการเรียนรู้เชิงลึกที่คำนึงถึงงานปลายทาง (Task-Aware Deep Learning) เรียกว่า BAA-Aware Model เพื่อเพิ่มความแม่นยำและความทนทานของแบบจำลองในการประเมินอายุกระดูกจากภาพเอกซเรย์มือที่มีลายมัวเร</p>
+<p>แบบจำลองที่นำเสนอใช้สถาปัตยกรรม EfficientNet-B7 เป็นโครงสร้างพื้นฐานร่วมกับข้อมูลเพศในการทำนายอายุกระดูก โดยนำแบบจำลองตั้งต้นมาฝึกเพิ่มเติมด้วยคู่ภาพเอกซเรย์ต้นฉบับและภาพที่มีลายมัวเร ทั้งภาพลายมัวเรจริงและภาพลายมัวเรสังเคราะห์ พร้อมออกแบบฟังก์ชันการสูญเสียที่คำนึงถึงงานปลายทาง ประกอบด้วย Moiré Age Loss, Clean Age Loss, Consistency Loss และ Augmentation Loss เพื่อลดความคลาดเคลื่อนในการทำนายและรักษาความสอดคล้องของผลการทำนายภายใต้สภาวะของภาพที่แตกต่างกัน โดยเปรียบเทียบประสิทธิภาพของแบบจำลองที่นำเสนอกับแบบจำลองตั้งต้น (Baseline Model) และแบบจำลองตั้งต้นที่ใช้ภาพผ่านกระบวนการกำจัดลายมัวเรด้วย ESDNet ประเมินประสิทธิภาพด้วยวิธีการตรวจสอบไขว้แบบ 10 ส่วน (10-Fold Cross-Validation) และชุดข้อมูลทดสอบอิสระ รวมถึงชุดข้อมูลทดสอบเพิ่มเติมจำนวน 300 คู่ภาพ โดยใช้ค่าความคลาดเคลื่อนสัมบูรณ์เฉลี่ย (MAE) และรากที่สองของค่าความคลาดเคลื่อนกำลังสองเฉลี่ย (RMSE) เป็นตัวชี้วัดหลัก นอกจากนี้ ยังศึกษาผลขององค์ประกอบต่าง ๆ ของแบบจำลองด้วยวิธี Ablation Study</p>
+<p>ผลที่คาดว่าจะได้รับคือแบบจำลองที่มีความทนทานต่อลายมัวเร สามารถประเมินอายุกระดูกจากภาพเอกซเรย์มือที่ถ่ายด้วยสมาร์ทโฟนได้อย่างแม่นยำยิ่งขึ้น พร้อมทั้งรักษาประสิทธิภาพในการประเมินอายุกระดูกจากภาพเอกซเรย์ต้นฉบับ ซึ่งจะช่วยสนับสนุนการประยุกต์ใช้ระบบประเมินอายุกระดูกแบบอัตโนมัติในสถานพยาบาลที่มีข้อจำกัดด้านทรัพยากร</p>
+  </div>
+  <div class="summary" id="abstract-en" lang="en" hidden>
+<p>Bone age assessment (BAA) is an important clinical procedure for evaluating skeletal maturity and monitoring growth and development in children. Although deep learning models have demonstrated promising performance in automated bone age assessment, their accuracy may deteriorate when applied to hand X-ray images captured from digital displays using smartphones due to the presence of moiré artifacts. This study aims to develop a task-aware deep learning model, referred to as the BAA-Aware Model, to improve the accuracy and robustness of bone age assessment under moiré-affected conditions.</p>
+<p>The proposed approach employs EfficientNet-B7 as the backbone architecture and incorporates sex information into the prediction process. The model will be fine-tuned using paired original and moiré-affected hand X-ray images, incorporating both real and synthetic moiré artifacts. A task-aware loss function consisting of Moiré Age Loss, Clean Age Loss, Consistency Loss, and Augmentation Loss is designed to minimize prediction errors while maintaining consistency across different image conditions. The proposed model will be compared with a baseline model and a baseline model incorporating ESDNet for moiré removal. Model performance will be evaluated using 10-fold cross-validation and independent testing, including an additional dataset of 300 image pairs. Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE) will be used as the primary evaluation metrics. Furthermore, ablation studies will be conducted to investigate the contribution of individual model components.</p>
+<p>The proposed model is expected to improve the robustness of automated bone age assessment while preserving prediction accuracy on original radiographs, potentially supporting the application of smartphone-based bone age assessment in resource-limited healthcare settings.</p>
+  </div>
+  <p class="keywords"><strong>Keywords</strong> · Bone Age Assessment, Deep Learning, Moiré Artifacts, Task-Aware Learning, EfficientNet-B7, Smartphone Photography</p>
+</section>
+<section lang="th" id="steps"><h2>Image Preprocessing</h2><p>เมื่อส่งภาพจากระบบจัดเก็บภาพทางการแพทย์เข้าโมเดลโดยตรงไม่ได้ งานนี้ศึกษาการใช้ภาพถ่ายหน้าจอจากสมาร์ทโฟนร่วมกับข้อมูลเพศเพื่อประเมินอายุกระดูกเป็นเดือน</p>
+<div class="lab"><div id="frame" role="img"></div><div><div id="choices"></div><h3 id="title"></h3><p id="note" aria-live="polite"></p><button id="next">ขั้นตอนถัดไป →</button></div></div></section>
+
+<section lang="th" id="framework">
+
+    <h2>Proposed Framework</h2>
+
+    <p>
+        แบบจำลอง BAA-Aware Model พัฒนาต่อยอดจาก
+        EfficientNet-B7 โดยประยุกต์แนวคิด Task-Aware Learning
+        เพื่อเพิ่มความทนทานต่อภาพเอกซเรย์มือที่มีลายมัวเร
+        พร้อมรักษาความแม่นยำในการประเมินอายุกระดูก
+        จากภาพเอกซเรย์ต้นฉบับ
+    </p>
+
+    <figure class="workflow">
+
+        <a href="static/workflow.png" target="_blank">
+            <img src="static/workflow.png"
+                 alt="BAA-Aware Model Architecture"
+                 loading="lazy">
+        </a>
+
+        <figcaption>
+            รูปที่ 1 สถาปัตยกรรมและกระบวนการทำงานของ
+            BAA-Aware Model
+        </figcaption>
+
+    </figure>
+
+</section>
+
+<section lang="th" id="ablation">
+<h2>Model Comparison</h2>
+<p>เปรียบเทียบแบบจำลอง 4 รูปแบบ เพื่อศึกษาผลของการฝึกเพิ่มเติม ฟังก์ชันการสูญเสีย และภาพมัวเรสังเคราะห์</p>
+<table aria-label="การพัฒนาแบบจำลอง M0 ถึง M3">
+<thead><tr><th scope="col">แบบจำลอง</th><th scope="col">ลักษณะการพัฒนา</th></tr></thead>
+<tbody>
+<tr><th scope="row">M0</th><td>Baseline EfficientNet-B7 ที่ยังไม่ได้ฝึกเพิ่มเติม</td></tr>
+<tr><th scope="row">M1</th><td>ฝึกต่อจาก M0 ด้วย Real Moiré และ Loss เดิม</td></tr>
+<tr><th scope="row">M2</th><td>ฝึกต่อจาก M0 ด้วย Real Moiré และ Loss ที่เสนอ</td></tr>
+<tr><th scope="row">M3</th><td>ฝึกต่อจาก M0 ด้วย Real + Synthetic Moiré และ Loss ที่เสนอ</td></tr>
+</tbody></table>
+<div class="compare"><h3>วัตถุประสงค์ของการเปรียบเทียบ</h3>
+<div class="grid"><div><b>M0 → M1</b>ผลของการฝึกด้วยภาพมัวเรจริง</div><div><b>M1 → M2</b>ผลของ Loss ที่เสนอ</div><div><b>M2 → M3</b>ผลของการเพิ่มภาพมัวเรสังเคราะห์</div></div></div>
+<p class="note"><strong>เงื่อนไขการฝึก</strong> &nbsp; M1, M2 และ M3 ต่างเริ่มฝึกอย่างอิสระจากน้ำหนัก M0 ชุดเดียวกัน โดยคงเงื่อนไขการฝึกอื่นให้เหมือนกัน ลูกศรแสดงคู่ที่นำมาเปรียบเทียบ</p></section>
+<section id="team"><h2>Research Team</h2>
+<div class="members">
+  <article>
+    <div class="portrait" aria-hidden="true">BS<span class="boonyarat" style="background-image:url('static/team/boonyarat.jpg')"></span></div>
+    <small>Student 01</small>
+    <h3>Boonyarat Senjan</h3>
+  </article>
+  <article>
+    <div class="portrait" aria-hidden="true">KN<span class="krittaya" style="background-image:url('static/team/krittaya.jpg')"></span></div>
+    <small>Student 02</small>
+    <h3>Krittaya Nikornkul</h3>
+  </article>
+  <article>
+    <div class="portrait" aria-hidden="true">PW<span class="pitchaya" style="background-image:url('static/team/pitchaya.jpg')"></span></div>
+    <small>Advisor</small>
+    <h3>Pitchaya Wiratchotisatian</h3>
+  </article>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="heading"><h2 id="heading"></h2><p></p><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="photo-view" aria-labelledby="photo-title">
+  <form method="dialog"><strong id="photo-title">Moiré artifacts</strong>
+    <button type="button" id="zoom" lang="th">ขยาย 2×</button>
+    <button aria-label="Close" autofocus>✕</button>
+  </form>
+  <div class="photo-scroll" tabindex="0"><div class="scan"><img src="static/hand-comparison.png" alt="Smartphone photograph of the hand radiograph with moiré bands"></div></div>
+</dialog>
+</body></html>
+
