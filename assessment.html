@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ประเมินอายุกระดูก · Moire Project</title>
+<link rel="stylesheet" href="static/assessment.css?v=5">
+<script src="static/assessment.js?v=5" defer></script>
+</head>
+<body>
+<header><nav>
+<a href="index.html" class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1256B5"/><g fill="none" stroke="white" stroke-width="1.45"><circle cx="15" cy="18" r="10.5"/><circle cx="21" cy="18" r="10.5"/><circle cx="15" cy="18" r="6.6"/><circle cx="21" cy="18" r="6.6"/></g></svg>Moire Project</a>
+<a class="back" href="index.html">หน้าโครงการ</a>
+<button id="help" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.4 2.1c-1 .7-1.8 1.2-1.8 2.4M12 16.8v.1"/></svg>วิธีใช้งาน</button>
+</nav></header>
+<main>
+<div class="intro"><h1>ประเมินอายุกระดูก</h1><span class="tag">สำหรับงานวิจัยเท่านั้น</span></div>
+<section class="layout">
+<form id="upload">
+<div class="form-head"><h2>ข้อมูลการประเมิน</h2>
+<button type="reset" id="clear"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>ล้างข้อมูล</button></div>
+<label class="drop" id="drop">
+<input type="file" id="file" accept="image/jpeg,image/png" aria-label="เลือกภาพเอกซเรย์">
+<svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>
+<b id="choose">เลือกภาพเอกซเรย์หรือลากไฟล์มาวาง</b>
+<span id="info">JPG, PNG · ไม่เกิน 12 MB</span>
+</label>
+<button id="openCamera" type="button" aria-haspopup="dialog">
+<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5z"/><circle cx="12" cy="13" r="4"/></svg>
+ถ่ายภาพจากกล้อง</button>
+<fieldset><legend>เพศของผู้รับการประเมิน</legend>
+<div class="sex"><label><input type="radio" name="sex" value="F" required> หญิง</label><label><input type="radio" name="sex" value="M"> ชาย</label></div>
+</fieldset>
+<label id="access" hidden>รหัสเข้าใช้งาน<input id="key" type="password" autocomplete="off"></label>
+<p class="privacy">ลบชื่อและเลขประจำตัวผู้ป่วยออกจากภาพก่อนส่ง</p>
+<button id="submit" disabled>ประเมินอายุกระดูก</button>
+
+<p id="message" role="status" aria-live="polite"></p>
+</form>
+<div class="result" aria-live="polite"><div class="result-label">อายุกระดูกโดยประมาณ</div><h2 id="age">รอผลประเมิน</h2><div id="detail">เลือกภาพและเพศเพื่อเริ่มต้น</div></div>
+<div class="panel">
+<div class="tabs" aria-label="ขั้นตอนการเตรียมภาพ">
+<button type="button" aria-pressed="true">ต้นฉบับ</button>
+<button type="button" disabled>ตรวจจับ</button>
+<button type="button" disabled>แยกมือ</button>
+<button type="button" disabled>ก่อนทำนาย</button>
+</div>
+<div class="screen">
+<div id="film"><div id="sample"></div>
+<img id="view" hidden draggable="false" alt="ภาพเอกซเรย์ที่เลือก"></div>
+</div>
+<div class="tools">
+<span id="caption" aria-live="polite">ภาพตัวอย่าง</span>
+<button id="minus" type="button" title="ย่อภาพ" aria-label="ย่อภาพ"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="scale" type="button" title="คืนขนาดภาพ" aria-label="คืนขนาดภาพ">100%</button>
+<button id="plus" type="button" title="ขยายภาพ" aria-label="ขยายภาพ"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" id="enlarge" aria-label="ขยายพื้นที่ดูภาพ" title="ขยายพื้นที่ดูภาพ"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div></div>
+</section>
+<footer><span>ผลประเมินจากโมเดลวิจัยควรได้รับการตรวจสอบโดยแพทย์ก่อนนำไปใช้</span><small>BAA-AWARE MODEL</small></footer>
+</main>
+<dialog id="instructions" aria-labelledby="how"><form method="dialog">
+<div class="form-head"><h2 id="how">วิธีประเมินอายุกระดูก</h2><button aria-label="ปิดคำแนะนำ">×</button></div>
+<ol><li>เลือกภาพเอกซเรย์มือหนึ่งข้างหรือถ่ายจากหน้าจอ ให้เห็นปลายนิ้วถึงข้อมือครบ หลีกเลี่ยงแสงสะท้อนและข้อมูลระบุตัวบุคคล</li>
+<li>เลือกเพศและกดประเมิน ระบบจึงจะส่งภาพไปประมวลผล</li>
+<li>ตรวจกรอบมือและภาพหลังแยกพื้นหลังในแต่ละแท็บ คะแนนที่ขอบภาพบอกความมั่นใจว่าพบมือในขั้นตอนนั้น ไม่ใช่ความแม่นยำของอายุ</li>
+<li>กด + เพื่อขยาย ลากเพื่อเลื่อนภาพ และกดตัวเลขเปอร์เซ็นต์เพื่อคืนขนาดเดิม การขยายไม่มีผลต่อโมเดล</li>
+<li>กดล้างข้อมูลก่อนเริ่มเคสใหม่</li></ol>
+<button class="primary">เข้าใจแล้ว</button></form></dialog>
+<dialog id="camera" aria-labelledby="cameraTitle">
+<div class="cam-head"><h2 id="cameraTitle">ถ่ายภาพเอกซเรย์</h2><button id="exitCamera" type="button" aria-label="ปิดกล้อง">×</button></div>
+<p id="cameraNote" role="status">จัดภาพให้เห็นปลายนิ้วถึงข้อมือ และหลีกเลี่ยงข้อมูลผู้ป่วย</p>
+<div class="cam-stage">
+<video id="live" autoplay playsinline muted></video>
+<img id="still" alt="ภาพที่เพิ่งถ่าย" hidden>
+</div>
+<div class="cam-actions">
+<button id="flip" type="button" hidden>สลับกล้อง</button>
+<button id="snap" type="button" disabled>ถ่ายภาพ</button>
+<button id="retry" type="button" hidden>ถ่ายใหม่</button>
+<button id="accept" type="button" hidden>ใช้ภาพนี้</button>
+<label id="native" hidden>ใช้กล้องของอุปกรณ์<input id="captureFile" type="file" accept="image/*" capture="environment"></label>
+</div>
+</dialog>
+</body></html>

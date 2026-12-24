@@ -1,12 +1,3 @@
-const webAppUrl = "";
-const modal = document.querySelector("dialog");
-document.getElementById("web").onclick = () => {
-  if (webAppUrl) return window.open(webAppUrl, "_blank", "noopener");
-  modal.querySelector("h2").textContent = "Web App";
-  modal.querySelector("p").textContent = "The web app is not yet available.";
-  modal.showModal();
-};
-
 const language = document.getElementById("language");
 const thai = document.getElementById("abstract-th");
 const english = document.getElementById("abstract-en");
