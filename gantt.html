@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนการดำเนินงาน | Moire Project</title>
+<link href="static/gantt.css" rel="stylesheet">
+<script defer src="static/gantt-data.js"></script>
+<script defer src="static/gantt.js"></script>
+<script defer src="static/gantt-sync.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html#project"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="13" cy="16" r="12"/><circle cx="19" cy="16" r="12"/><circle cx="13" cy="16" r="9"/><circle cx="19" cy="16" r="9"/><circle cx="13" cy="16" r="6"/><circle cx="19" cy="16" r="6"/></svg>Moire Project</a><nav><a href="index.html#abstract">About Project</a><a href="index.html#team">Research Team</a><a aria-current="page" href="gantt.html">Gantt Chart</a></nav></header>
+<main>
+<section class="intro">
+<div class="eyebrow"><i></i> RESEARCH TIMELINE</div>
+<h1>แผนการดำเนินงาน</h1>
+<p>มิถุนายน 2569 – มีนาคม 2570 <span id="stats"></span></p>
+</section>
+<section class="panel" aria-label="ตารางการดำเนินงานรายสัปดาห์">
+<div class="legend" id="legend" aria-label="กรองตามสถานะ"></div>
+<div class="tools">
+<div class="switch"><button id="all" aria-pressed="true">รายกิจกรรม</button><button id="summary" aria-pressed="false">ภาพรวม</button></div>
+<select id="filter" aria-label="เลือกหมวดงาน"><option value="-1">ทุกหมวดงาน</option></select>
+<div class="sync"><span role="status" id="syncStatus"></span><button id="retry">รีเฟรช</button></div>
+<div class="arrows"><button id="prev" aria-label="เลื่อนไปเดือนก่อนหน้า">‹</button><button id="next" aria-label="เลื่อนไปเดือนถัดไป">›</button></div>
+</div>
+<div id="chart" tabindex="0" role="region" aria-label="แผนภูมิแกนต์ เลื่อนเพื่อดูสัปดาห์อื่น"></div>
+<noscript>กรุณาเปิด JavaScript เพื่อดูแผนการดำเนินงาน</noscript>
+<div class="note"><span>สีส้มเข้มแสดงส่วนที่ทำแล้ว · เส้นแดงแสดงวันนี้</span><span>เลือกกิจกรรมเพื่อดูรายละเอียด</span></div>
+</section>
+</main>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="ปิด">×</button></form><b id="code"></b><h2 id="title"></h2><div id="detailProgress"></div><p id="dates"></p><strong id="duration"></strong></dialog>
+</body>
+</html>
