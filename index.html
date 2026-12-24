@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moire Project | Bone Age Assessment</title>
 <link rel="stylesheet" href="static/style.css">
-<script defer src="static/main.js"></script>
+<script defer src="static/main.js?v=webapp1"></script>
 <link rel="stylesheet" href="static/research.css">
 <script defer src="static/research.js"></script>
 <style>@media(max-width:650px){header{flex-direction:column;gap:16px}header nav{gap:16px;flex-wrap:wrap;justify-content:center}}</style>
@@ -21,7 +21,7 @@
 <div class="actions">
 <a id="report" href="https://drive.google.com/file/d/10zUfKJmYFv5wQQUleglYf_RIN1A0rC9Q/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6m-6 4h6"/></svg>Report</a>
 <a href="https://github.com/evekrittaya/MoireHandX-rayProject" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub Code</a>
-<button id="web"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h2"/></svg>Web App</button>
+<a href="assessment.html" id="web"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h2"/></svg>Web App</a>
 </div>
 </div>
 <figure aria-label="Original hand X-ray compared with a smartphone photograph of the display">
@@ -142,7 +142,7 @@
 </div>
 </section>
 </main>
-<dialog aria-labelledby="heading"><h2 id="heading"></h2><p></p><form method="dialog"><button>Close</button></form></dialog>
+
 <dialog id="photo-view" aria-labelledby="photo-title">
   <form method="dialog"><strong id="photo-title">Moiré artifacts</strong>
     <button type="button" id="zoom" lang="th">ขยาย 2×</button>

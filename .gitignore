@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+models/
+*.zip
+*.keras
+*.pt
+*.h5
+.env
+runs/
