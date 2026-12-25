@@ -4,10 +4,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     OMP_NUM_THREADS=2 TF_NUM_INTRAOP_THREADS=2 TF_NUM_INTEROP_THREADS=1
 WORKDIR /srv/app
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 10001 moire
-COPY requirements.txt requirements-ml.txt ./
+COPY backend/requirements.txt backend/requirements-ml.txt ./
 RUN python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && python -m pip install -r requirements-ml.txt && python -m pip check
-COPY app.py weights.py pipeline.py online.py index.html gantt.html assessment.html ./
+COPY backend/app.py backend/weights.py backend/pipeline.py backend/online.py ./backend/
+COPY index.html gantt.html assessment.html ./
 COPY static/ static/
 USER moire
 EXPOSE 5003
-CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-5003} --workers 1 --threads 2 --timeout 180 --preload online:app"]
+CMD ["sh","-c","exec gunicorn --chdir backend --bind 0.0.0.0:${PORT:-5003} --workers 1 --threads 2 --timeout 180 --preload online:app"]

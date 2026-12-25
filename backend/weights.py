@@ -6,7 +6,7 @@ import shutil
 import sys
 import zipfile
 
-ROOT = Path(os.environ.get("MOIRE_MODELS", Path(__file__).parent / "models")).expanduser()
+ROOT = Path(os.environ.get("MOIRE_MODELS", Path(__file__).resolve().parent.parent / "models")).expanduser()
 FILES = {
     "detect.pt": ("best_detect_fold4_finetuned (3).zip", "7d99a225734bb3c1dd9057901673838d262479d6b29205fd508d79c2def01632"),
     "segment.pt": ("selected_segmenter (10).zip", "eba91879b118896f31a51d86a0b5b5028a99e1376831e366201e6aed8a7f0cbb"),

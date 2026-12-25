@@ -2,12 +2,14 @@
 
 หน้าโครงการอยู่ที่ /MoireProject และปุ่ม Web App เปิด /MoireProject/WebApp ผ่าน Flask บนพอร์ต 5003 ต้องรัน Python จึงประเมินได้
 
+เรียกคำสั่งด้านล่างจากโฟลเดอร์หลักของโปรเจกต์ `MoireHandX-rayProject/`
+
 ## ติดตั้งในสภาพแวดล้อมแยกด้วย Python 3.11
 
 ```bash
 conda create -n moire-web python=3.11 -y
 conda activate moire-web
-python -m pip install -r requirements-ml.txt
+python -m pip install -r backend/requirements-ml.txt
 ```
 
 หากใช้ Linux ไม่มีหน้าจอและ import cv2 ไม่ได้ ให้ตรวจ libGL และ libglib ก่อน ติดตั้ง PyTorch ให้ตรงกับระบบ CPU หรือ CUDA ของเครื่อง
@@ -15,14 +17,14 @@ python -m pip install -r requirements-ml.txt
 
 ## ไฟล์โมเดล
 
-ถ้าได้รับ MoireWeights.zip ให้แตกครั้งเดียวลงใน models/ ข้าง app.py แล้วตรวจค่า SHA-256
+ถ้าได้รับ MoireWeights.zip ให้แตกครั้งเดียวลงใน models/ ที่ระดับเดียวกับ index.html แล้วตรวจค่า SHA-256
 
 ```bash
 unzip -n ~/MoireWeights.zip -d models
-python weights.py
+python backend/weights.py
 ```
 
-อีกวิธีหนึ่ง ถ้ามีไฟล์ต้นฉบับทั้งสามอยู่ใน Downloads ให้เรียก python weights.py "$HOME/Downloads" เพื่อคัดลอกและตั้งชื่ออัตโนมัติ ห้ามแตกไฟล์ ZIP ต้นฉบับทั้งสามแยกเป็นชิ้น เพราะเป็นรูปแบบภายในของโมเดลอยู่แล้ว
+อีกวิธีหนึ่ง ถ้ามีไฟล์ต้นฉบับทั้งสามอยู่ใน Downloads ให้เรียก python backend/weights.py "$HOME/Downloads" เพื่อคัดลอกและตั้งชื่ออัตโนมัติ ห้ามแตกไฟล์ ZIP ต้นฉบับทั้งสามแยกเป็นชิ้น เพราะเป็นรูปแบบภายในของโมเดลอยู่แล้ว
 - best_detect_fold4_finetuned (3).zip → models/detect.pt
 - selected_segmenter (10).zip → models/segment.pt
 - baa_moire_robust_final (2).zip → models/baa.keras
@@ -32,8 +34,8 @@ python weights.py
 ## ทดสอบก่อนให้ผู้อื่นใช้
 
 ```bash
-python smoke_test.py /path/to/deidentified.jpg M
-MOIRE_HOST=127.0.0.1 python app.py
+python backend/smoke_test.py /path/to/deidentified.jpg M
+MOIRE_HOST=127.0.0.1 python backend/app.py
 ```
 
 เปลี่ยน path และ M หรือ F ให้ตรงกับเคสจริง เปิด http://127.0.0.1:5003/MoireProject/WebApp
@@ -50,7 +52,7 @@ YOLO ที่ 640 px ความมั่นใจขั้นต่ำ 0.25 �
 รันโดยผูกกับ localhost เท่านั้นสำหรับทดสอบ หากพอร์ต 5003 ใช้กับเว็บเก่าอยู่ให้ทดสอบแยกที่ 5004 ก่อน
 
 ```bash
-gunicorn -w 1 --threads 2 --timeout 240 --bind 127.0.0.1:5004 app:app
+gunicorn --chdir backend -w 1 --threads 2 --timeout 240 --bind 127.0.0.1:5004 app:app
 ```
 
 บน Mac ใช้ ssh -L 5004:127.0.0.1:5004 USER@HOST แล้วเปิด http://127.0.0.1:5004/MoireProject/WebApp

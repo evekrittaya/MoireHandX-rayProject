@@ -2,12 +2,14 @@ from urllib.parse import unquote
 from werkzeug.exceptions import HTTPException
 import hmac
 import io
+from pathlib import Path
 import os
 import threading
 
 from flask import Flask, jsonify, request, send_from_directory
 
-app = Flask(__name__)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+app = Flask(__name__, root_path=str(PROJECT_ROOT))
 app.config['MAX_CONTENT_LENGTH'] = 12 * 1024 * 1024
 busy = threading.Lock()
 
