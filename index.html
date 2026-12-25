@@ -9,6 +9,7 @@
 
 
 <link rel="stylesheet" href="static/onepage/site.css">
+<link rel="stylesheet" href="static/workflow/gallery.css">
 </head>
 <body><div class="mast"><div class="wrap"><a class="brand" href="#project"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor"><circle cx="13" cy="16" r="12"></circle><circle cx="19" cy="16" r="12"></circle><circle cx="13" cy="16" r="9"></circle><circle cx="19" cy="16" r="9"></circle><circle cx="13" cy="16" r="6"></circle><circle cx="19" cy="16" r="6"></circle></svg>Moire Project</a><div class="links"><a href="#about">Overview</a><a href="#moire">Images</a><a href="#data">Datasets</a><a href="#method">Methods</a><a href="#model-section">Models</a><a href="#people">Team</a></div><a class="gantt" href="#gantt"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2v16h16M5 5h7M8 9h9M5 13h5"></path></svg> Gantt Chart</a><button class="menu" aria-label="เมนู" aria-expanded="false">☰</button></div></div>
 <main><div class="cover" id="project"><div class="rings left"></div><div class="rings right"></div><div class="finegrid"></div><div class="wrap">
@@ -103,14 +104,21 @@
 </article>
  <article><small>BAA-AWARE MODEL</small><h3>ฝึกให้ทำนายสอดคล้องกัน</h3><p>เรียนรู้จากภาพต้นฉบับและภาพที่มีลายของมือเดียวกัน โดยใช้ค่าอายุกระดูกอ้างอิงเดียวกัน</p>
 </article></div>
- <details><summary>ดูสถาปัตยกรรมและวิธีฝึกแบบจำลอง</summary><div class="wrap flow" id="flow"><div class="kicker">PROPOSED FRAMEWORK</div>
-<h2>สถาปัตยกรรมของแบบจำลอง</h2><p class="introtext">BAA-Aware Model ใช้ EfficientNet-B7 ร่วมกับข้อมูลเพศเพื่อประมาณอายุกระดูกเป็นเดือน การฝึกใช้ภาพเป็นคู่เพื่อให้ค่าที่ทำนายจากภาพต้นฉบับและภาพที่มีลายมัวเรใกล้เคียงกัน</p><button aria-label="ขยายแผนภาพ"><img src="static/onepage/framework.png" alt="BAA-Aware Model"></button></div>
- <p>การฝึกคำนึงถึงความคลาดเคลื่อนของภาพที่มีลายและภาพต้นฉบับ ความสอดคล้องระหว่างผลทำนายทั้งคู่ และความคลาดเคลื่อนเมื่อปรับเปลี่ยนภาพเพื่อเพิ่มความหลากหลาย</p></details>
 
  </section>
  <section class="wash"><div class="wrap pad" id="workflow"><div class="kicker">SYSTEM WORKFLOW</div>
 <h2>กระบวนการทำงานของระบบประเมินอายุกระดูก</h2>
  <ol class="pipeline"><li><b>01</b>ถ่ายภาพจากจอ</li><li><b>02</b>ตรวจจับมือ</li><li><b>03</b>แยกบริเวณมือ</li><li><b>04</b>เตรียมภาพ</li><li><b>05</b>ประเมินร่วมกับข้อมูลเพศ</li><li><b>06</b>แสดงอายุเป็นเดือน</li></ol>
+ <div class="wf-grid" aria-label="แผนภาพการทำงานของแบบจำลอง"></div>
+ <dialog id="wf-viewer" aria-labelledby="wf-label">
+   <div class="wf-toolbar">
+     <strong id="wf-label"></strong>
+     <button type="button" data-zoom aria-label="ขยายภาพ">＋</button>
+     <button type="button" data-close aria-label="ปิดภาพ">×</button>
+   </div>
+   <div class="wf-canvas" tabindex="0"><img alt=""></div>
+   <div class="wf-controls"></div>
+ </dialog>
  <h3>สำรวจ 8 ขั้นตอนการเตรียมภาพ</h3><div class="split"><div class="ticks" id="choices"></div><div class="framebox"><div id="frame" role="img" aria-label="ภาพเอกซเรย์ที่ถ่ายจากจอด้วยสมาร์ทโฟน สังเกตแถบสีที่พาดผ่านกระดูก" style="background-position: 2.68895% 4.43787%;"></div><div id="title">01 / Input</div><div id="note" aria-live="polite">ภาพเอกซเรย์ที่ถ่ายจากจอด้วยสมาร์ทโฟน สังเกตแถบสีที่พาดผ่านกระดูก</div><button id="next">ขั้นตอนถัดไป →</button></div></div></div>
 </section>
 
@@ -171,8 +179,8 @@
   </form>
   <div class="photo-scroll" tabindex="0"><div class="scan"><img src="static/hand-comparison.png" alt="Smartphone photograph of the hand radiograph with moiré bands"></div></div>
 </dialog>
-<dialog id="diagram"><form method="dialog"><button>ปิด ×</button></form><img src="static/onepage/framework.png" alt="BAA-Aware Model"></dialog>
 <script src="static/onepage/site.js"></script>
 <script src="static/onepage/schedule.js"></script>
+<script src="static/workflow/gallery.js"></script>
 </body>
 </html>

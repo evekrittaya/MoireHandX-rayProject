@@ -52,7 +52,6 @@ menu.onclick=()=>toggle(!links.classList.contains('opened'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 q('.link').onclick=()=>{q('#paper').showModal();q('#paper').scrollTop=0};
-q('.flow button').onclick=()=>q('#diagram').showModal();
 const nav=[...links.querySelectorAll('a[href^="#"]'),q('.mast .gantt')].sort((a,b)=>q(a.hash).offsetTop-q(b.hash).offsetTop);
 function highlight(){
  const current=scrollY+innerHeight>=document.documentElement.scrollHeight-2?nav.at(-1):nav.filter(a=>q(a.hash).getBoundingClientRect().top<145).at(-1);
@@ -74,7 +73,5 @@ $('#sliderView img').alt=$('#rightName').textContent;
 $('#imageNote').textContent=synth?'ภาพด้านขวาเป็นภาพที่เพิ่มลายด้วยวิธีสังเคราะห์ เพื่อศึกษาผลของการเพิ่มความหลากหลายของข้อมูลฝึก':'ภาพด้านขวาเป็นภาพที่ถ่ายจากหน้าจอด้วยสมาร์ทโฟน';
 $('#real').setAttribute('aria-pressed',!synth);$('#synth').setAttribute('aria-pressed',synth);
 };
-const viewer=$('#diagram img'),original=viewer.src;
 
-$('.flow button').onclick=()=>{viewer.src=original;viewer.alt='BAA-Aware Model';$('#diagram').showModal()};
 })();
